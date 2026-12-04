@@ -1,7 +1,7 @@
 <script>
   // One widget window: loads its manifest and renders it (or a stack of
   // widgets), and handles dragging, resizing and the hover toolbar.
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import { getCurrentWindow } from "@tauri-apps/api/window";
   import { listen } from "@tauri-apps/api/event";
   import { api } from "../lib/api.js";
@@ -104,9 +104,27 @@
     }
   }
 
+  // Macros wait in the core until this window asks for them, so a page can't
+  // fake one. Drawer macros are handled here; the rest go to the widget(s).
+  async function takeMacros() {
+    let list = [];
+    try {
+      list = await api.macroTake();
+    } catch {
+      return;
+    }
+    if (!list.length) return;
+    await tick();
+    for (const m of list) {
+      if (m.action === "@drawer") setDrawer(!drawerOpen);
+      else window.dispatchEvent(new CustomEvent("wf-macro", { detail: m }));
+    }
+  }
+
   onMount(() => {
-    load();
+    load().then(() => setTimeout(takeMacros, 300));
     const stops = [
+      win.listen("macro-ready", takeMacros),
       win.listen("instance-changed", (e) => {
         if (e.payload.id === instance?.id) instance = e.payload;
         else load(); // a widget inside this stack changed

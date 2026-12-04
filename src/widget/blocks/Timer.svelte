@@ -68,6 +68,17 @@
     save();
   }
 
+  // Macros can press the timer's buttons (see lib/macros.js).
+  onMount(() => {
+    const offs = [
+      forge.onBlockAction?.("timer.start", start),
+      forge.onBlockAction?.("timer.pause", pause),
+      forge.onBlockAction?.("timer.reset", reset),
+      forge.onBlockAction?.("timer.toggle", () => (running ? pause() : start())),
+    ];
+    return () => offs.forEach((f) => f?.());
+  });
+
   onMount(() => {
     api.storageGet(forge.instanceId, "timer").then((s) => {
       if (s && s.mode === mode) ({ running, since, banked, phase, rounds } = s);

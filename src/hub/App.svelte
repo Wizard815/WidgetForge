@@ -41,6 +41,7 @@
   let message = $state("");
   let pendingImport = $state(null);
   let exported = $state(null); // { id, path }
+  let macroFor = $state(null); // Desktop → "Macro…" starts a new macro for this widget
 
   function offerImport(path) {
     section = "addons";
@@ -218,6 +219,7 @@
               </button>
               {/if}
               <button onclick={() => (expanded = expanded === inst.id ? null : inst.id)}>Settings</button>
+              <button title="Bind a key or command to one of this widget's buttons" onclick={() => { macroFor = inst.id; section = "settings"; }}>Macro…</button>
               <button class="danger" onclick={() => act(() => api.removeInstance(inst.id))}>Remove</button>
             </div>
             {#if expanded === inst.id && w}
@@ -327,7 +329,7 @@
         <h1>Settings</h1>
         <p>How WidgetForge starts, its shortcuts, and where it keeps your things.</p>
       </header>
-      <AppPrefs />
+      <AppPrefs {byId} {instances} {titleOf} {macroFor} onmacroconsumed={() => (macroFor = null)} />
       <h2>Where things are kept</h2>
       <table>
         <tbody>

@@ -19,6 +19,11 @@ Windows first, with macOS and Linux from the same code.
   It starts in the tray and opens only the widgets marked "Start with WidgetForge", at
   their saved positions. Steam is not needed.
 - **Tray icon** with show/hide all, and single-instance behaviour.
+- **Macros** (Hub → Settings → Macros, or Desktop → Macro…): a key combo presses one of a
+  widget's buttons from any program — start a timer, wake a PC, play/pause, show/hide a widget,
+  slide a drawer, refresh. Macro keyboards (Logitech G keys, VIA/QMK) can send a spare combo
+  such as F13–F24; a Stream Deck or a script can run `widgetforge --macro "Name"`. A macro can
+  only press buttons the widget already has; buttons that ask "Sure?" need two presses.
 - **Builder** (Hub → Builder): make a widget without writing YAML — blocks, live preview with
   real data, a value picker; saves a normal `widget.yaml` add-on.
 - **Theme** (Hub → Theme): one look for every widget (presets, colours, see-through, corners,
@@ -29,8 +34,8 @@ Windows first, with macOS and Linux from the same code.
   and enforced in Rust.
 - **Packages**: import and export `.forgewidget` files (zip), or drop folders into the
   add-ons folder. Updates that ask for new permissions are flagged before installing.
-- **Browse** (Hub → Browse): install and update widgets from a community catalog. The catalog
-  repository is ready in `registry-template/` but not published yet.
+- **Browse** (Hub → Browse): install and update widgets from the community catalog,
+  https://github.com/Wizard815/widgetforge-widgets (template in `registry-template/`).
 - **Built-in widgets**: Clock, System Monitor, Sticky Notes, To-do, Quick Links, and Day
   Progress (an HTML/JS example).
 

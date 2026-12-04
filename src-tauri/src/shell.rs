@@ -14,6 +14,8 @@ pub const DEFAULT_TOGGLE: &str = "Ctrl+Alt+W";
 pub struct Shortcuts {
     toggle: Option<Shortcut>,
     hub: Option<Shortcut>,
+    /// Macro key combos and the macro each one runs.
+    macros: Vec<(Shortcut, crate::macros::Macro)>,
     pub error: Option<String>,
 }
 
@@ -37,7 +39,7 @@ pub fn toggle_widgets(app: &AppHandle) {
 
 // ---------- shortcuts ----------
 
-fn parse(text: &str) -> Result<Option<Shortcut>, String> {
+pub(crate) fn parse(text: &str) -> Result<Option<Shortcut>, String> {
     let t = text.trim();
     if t.is_empty() {
         return Ok(None);
@@ -50,18 +52,24 @@ pub fn on_shortcut(app: &AppHandle, shortcut: &Shortcut, event: ShortcutEvent) {
         return;
     }
     let state = app.state::<AppState>();
-    let (toggle, hub) = {
+    let (toggle, hub, mac) = {
         let s = state.shortcuts.lock().unwrap();
-        (s.toggle == Some(*shortcut), s.hub == Some(*shortcut))
+        let mac = s.macros.iter().find(|(sc, _)| sc == shortcut).map(|(_, m)| m.clone());
+        (s.toggle == Some(*shortcut), s.hub == Some(*shortcut), mac)
     };
     if toggle {
         toggle_widgets(app);
     } else if hub {
         show_hub(app);
+    } else if let Some(m) = mac {
+        if let Err(e) = crate::macros::trigger(app, &m) {
+            eprintln!("macro “{}”: {e}", m.name);
+        }
     }
 }
 
-/// Registers the two shortcuts (empty text = none). Keeps going if one is taken.
+/// Registers the two shortcuts (empty text = none) and every macro's keys.
+/// Keeps going if one is taken.
 pub fn apply_shortcuts(app: &AppHandle, toggle: &str, hub: &str) -> Result<(), String> {
     let toggle_sc = parse(toggle)?;
     let hub_sc = parse(hub)?;
@@ -79,9 +87,23 @@ pub fn apply_shortcuts(app: &AppHandle, toggle: &str, hub: &str) -> Result<(), S
         }
     }
     let state = app.state::<AppState>();
+    let mut macro_keys = Vec::new();
+    for m in crate::macros::saved(&state) {
+        let Ok(Some(sc)) = parse(&m.keys) else { continue };
+        if Some(sc) == toggle_sc || Some(sc) == hub_sc || macro_keys.iter().any(|(k, _)| *k == sc) {
+            errors.push(format!("{} is used twice; macro “{}” is off", m.keys, m.name));
+            continue;
+        }
+        if let Err(e) = gs.register(sc) {
+            errors.push(format!("{} (macro “{}”) could not be used (another program may have it): {e}", m.keys, m.name));
+            continue;
+        }
+        macro_keys.push((sc, m));
+    }
     let mut s = state.shortcuts.lock().unwrap();
     s.toggle = toggle_sc;
     s.hub = hub_sc;
+    s.macros = macro_keys;
     for e in &errors {
         eprintln!("shortcut: {e}");
     }

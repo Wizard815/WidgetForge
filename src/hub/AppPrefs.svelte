@@ -3,6 +3,10 @@
   // PLACEHOLDER wording.
   import { onMount } from "svelte";
   import { invoke } from "@tauri-apps/api/core";
+  import { captureKeys } from "../lib/keys.js";
+  import Macros from "./Macros.svelte";
+
+  let { byId = {}, instances = [], titleOf = (i) => i.id, macroFor = null, onmacroconsumed = () => {} } = $props();
 
   let prefs = $state(null);
   let toggle = $state("");
@@ -37,27 +41,7 @@
     }
   }
 
-  // Turns a key press into text like "Ctrl+Alt+W".
-  const NAMES = { " ": "Space", ArrowUp: "Up", ArrowDown: "Down", ArrowLeft: "Left", ArrowRight: "Right" };
-  function capture(e, set) {
-    e.preventDefault();
-    if (e.key === "Backspace" || e.key === "Delete") return set("");
-    if (["Control", "Alt", "Shift", "Meta"].includes(e.key)) return;
-    const mods = [];
-    if (e.ctrlKey) mods.push("Ctrl");
-    if (e.altKey) mods.push("Alt");
-    if (e.shiftKey) mods.push("Shift");
-    if (e.metaKey) mods.push("Super");
-    if (mods.length === 0 && !/^F\d+$/.test(e.key)) {
-      error = "Use at least one of Ctrl, Alt, Shift or Super with a letter or number.";
-      return;
-    }
-    error = "";
-    let key = NAMES[e.key] ?? e.key;
-    if (/^Key[A-Z]$/.test(e.code)) key = e.code.slice(3);
-    else if (/^Digit\d$/.test(e.code)) key = e.code.slice(5);
-    set([...mods, key.length === 1 ? key.toUpperCase() : key].join("+"));
-  }
+  const capture = (e, set) => captureKeys(e, set, (msg) => (error = msg));
 
   onMount(load);
 </script>
@@ -86,6 +70,8 @@
 
 {#if error}<p class="error">{error}</p>{/if}
 {#if message}<p class="note">{message}</p>{/if}
+
+<Macros {byId} {instances} {titleOf} newFor={macroFor} onconsumed={onmacroconsumed} />
 
 <style>
   h2 { font-size: 15px; margin: 22px 0 8px; }

@@ -73,6 +73,9 @@
     playing = null;
     status = "";
   }
+  // A macro can stop the radio (see lib/macros.js).
+  onMount(() => forge.onBlockAction?.("radio.stop", stop));
+
   const isFav = (st) => favourites.some((f) => f.id === st.id);
   function toggleFav(st) {
     favourites = isFav(st) ? favourites.filter((f) => f.id !== st.id) : [...favourites, st];

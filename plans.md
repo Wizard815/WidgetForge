@@ -262,6 +262,30 @@ Not in the demo yet: Steam, assistant, Windows/macOS test. (Sign-in autostart is
   passed against the live https catalog (download, checksum, open package: 4 files).
 - NOT tested: clicking Browse → Install in the real app window.
 
+### Pass 12 (2026-12-04): widget macros
+
+- Hub → Settings → Macros (and a "Macro…" button on each Desktop row): name, key combo, widget,
+  what it does; Test and Copy command buttons. Saved in settings.json under `macros`.
+- What a macro can do (src/lib/macros.js): any `button` with an `action` (not ones tied to a
+  list row), the Timer block (start, pause, start-or-pause, reset), Radio stop, and built-ins:
+  show/hide the widget, slide its drawer, refresh. HTML widgets: show/hide only. Button names
+  come from the widget's settings; buttons hidden because a setting is empty are left out.
+- Run by a global key combo (registered with the two app shortcuts; clashes are refused) or by
+  `widgetforge --macro "Name"` (also `--macro=Name`). A closed widget is opened first.
+- Safety: the core queues the request and tells the window; the window asks for it
+  (`macro_take`, own window only), then checks the button still exists. A page can't fake a
+  macro with an event. "Sure?" buttons need the macro pressed twice within 3 s.
+- Tested: Rust unit tests (validation, names, args); JS tests (action lists on every built-in
+  widget, labels, hidden buttons, key combos); real app on the hidden display :20 with a
+  throwaway profile: Ctrl+Alt+K started then paused a Timer; `--macro "hide TIMER"` closed it;
+  `--macro "Timer go"` reopened it and started the timer; an unknown name is logged. Hub
+  Macros screen clicked through in the browser with a fake core (add, pick, keys, clash
+  message, save, Test).
+- Found: Ctrl+Alt+F1–F12 can be taken by the X server (switching consoles); use F13–F24 or
+  letters.
+- NOT tested: a real macro keyboard or Stream Deck; Wayland (global keys may not work there:
+  use `--macro`); the drawer and "press twice" macros in the real app window; Windows/macOS.
+
 ## Owner must decide / provide
 
 - App icon. `src-tauri/icons/` holds an on-purpose ugly checkerboard stand-in.

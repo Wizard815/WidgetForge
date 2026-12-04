@@ -16,6 +16,7 @@ mod packages;
 mod drawer;
 mod registry;
 mod builder;
+mod macros;
 
 use model::{Instance, Layout, WidgetInfo};
 use serde_json::{json, Map, Value};
@@ -54,6 +55,8 @@ pub struct AppState {
     pending_imports: Mutex<Vec<String>>,
     /// Drawers that are slid open right now.
     drawers_open: Mutex<std::collections::HashSet<String>>,
+    /// Macros waiting for a widget window to collect them, by window instance id.
+    macro_queue: Mutex<HashMap<String, Vec<Value>>>,
 }
 
 struct Placement {
@@ -396,9 +399,14 @@ fn set_secret(app: AppHandle, state: State<AppState>, id: String, key: String, v
 
 #[tauri::command]
 fn show_instance(app: AppHandle, state: State<AppState>, id: String, show: bool) -> Result<(), String> {
+    set_shown(&app, &state, &id, show)
+}
+
+/// Opens or closes a widget's window (and remembers it).
+pub(crate) fn set_shown(app: &AppHandle, state: &AppState, id: &str, show: bool) -> Result<(), String> {
     let inst = {
         let mut layout = state.layout.lock().unwrap();
-        let inst = layout.get_mut(&id).ok_or("instance not found")?;
+        let inst = layout.get_mut(id).ok_or("instance not found")?;
         if inst.parent.is_some() {
             return Err("this widget is inside a stack; take it out of the stack first".into());
         }
@@ -406,12 +414,12 @@ fn show_instance(app: AppHandle, state: State<AppState>, id: String, show: bool)
         inst.clone()
     };
     if show {
-        open_window(&app, &inst)?;
+        open_window(app, &inst)?;
     } else if let Some(w) = app.get_webview_window(&format!("{WIDGET_PREFIX}{id}")) {
         let _ = w.destroy();
     }
     state.save_layout_now();
-    notify_hub(&app);
+    notify_hub(app);
     Ok(())
 }
 
@@ -903,7 +911,11 @@ pub fn run() {
         .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
             // Double-clicking a .forgewidget while WidgetForge runs offers to install it.
             let found = packages::packages_in_args(&args);
-            if found.is_empty() {
+            // `widgetforge --macro "Name"` (a Stream Deck button, a script) runs a macro.
+            let macros = macros::names_in_args(&args);
+            if !macros.is_empty() {
+                macros::run_named(app, &macros);
+            } else if found.is_empty() {
                 show_hub(app);
             }
             for p in found {
@@ -957,6 +969,7 @@ pub fn run() {
                 shortcuts: Mutex::new(shell::Shortcuts::default()),
                 pending_imports: Mutex::new(Vec::new()),
                 drawers_open: Mutex::new(Default::default()),
+                macro_queue: Mutex::new(HashMap::new()),
                 system: Mutex::new(SystemSource::new().map_err(|e| eprintln!("system info: {e}")).ok()),
             });
 
@@ -990,8 +1003,13 @@ pub fn run() {
                 }
             }
 
+            // Started by `--macro "Name"`: run it, and stay in the tray.
+            let args: Vec<String> = std::env::args().collect();
+            let start_macros = macros::names_in_args(&args);
+            macros::run_named(app.handle(), &start_macros);
+
             // `--background` (sign-in launch) starts in the tray without the Hub.
-            if !std::env::args().any(|a| a == "--background") {
+            if !args.iter().any(|a| a == "--background") && start_macros.is_empty() {
                 show_hub(app.handle());
             }
 
@@ -1019,6 +1037,10 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             list_widgets,
+            macros::macro_take,
+            macros::get_macros,
+            macros::set_macros,
+            macros::run_macro,
             reload_widgets,
             list_instances,
             add_instance,

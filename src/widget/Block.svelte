@@ -3,6 +3,7 @@
   import { getContext } from "svelte";
   import { bind, bindDeep, isVisible } from "../lib/bindings.js";
   import { api, widgetFile } from "../lib/api.js";
+  import { performAction } from "../lib/actions.js";
   import Block from "./Block.svelte";
   import Graph from "./blocks/Graph.svelte";
   import Clock from "./blocks/Clock.svelte";
@@ -37,32 +38,8 @@
   /** Runs a button or row action: open a link, copy text, or a named action. */
   async function run(action, scope) {
     try {
-      const url = action.open && bind(action.open, scope);
-      if (url) return await api.openUrl(String(url));
-      const copy = action.copy !== undefined ? bind(action.copy, scope) : undefined;
-      if (copy !== undefined && copy !== null) return await api.clipboardCopy(forge.instanceId, String(copy));
-      const name = action.action && bind(action.action, scope);
-      if (!name) return;
-      const arg = action.arg !== undefined ? bind(action.arg, scope) : undefined;
-      if (bind(action.confirm, scope) && !(await confirmClick(action, scope))) return;
-      if (name.startsWith("media.")) await api.mediaControl(forge.instanceId, name.slice(6));
-      else if (name.startsWith("docker.")) await api.dockerAction(forge.instanceId, String(arg), name.slice(7));
-      else if (name === "clipboard.clear") await api.clipboardClear(forge.instanceId);
-      else if (name.startsWith("fetch.")) {
-        // Runs a `manual: true` data source (a toggle, a pause, a translation).
-        await forge.runSource(name.slice(6), arg);
-        flash(action, scope);
-        return;
-      } else if (name.startsWith("run.")) {
-        const r = await api.runCommand(forge.instanceId, name.slice(4));
-        if (!r.configured) throw "Set this button's command in the widget's settings.";
-        if (!r.ok) throw (r.stderr || r.stdout || `exit code ${r.code}`).split("\n")[0];
-      } else if (name.startsWith("wol.")) await api.wakeOnLan(forge.instanceId, name.slice(4));
-      else if (name === "screentime.clear") await api.screenTimeClear(forge.instanceId);
-      else if (name === "open_item") await api.openFolderItem(forge.instanceId, bind(action.setting ?? "folder", scope), String(arg));
-      flash(action, scope);
-      // Every action refreshes the data, so the widget shows the result at once.
-      forge.refresh();
+      if (bind(action.confirm, scope) && action.action && !(await confirmClick(action, scope))) return;
+      if (await performAction(forge, action, scope)) flash(action, scope);
     } catch (e) {
       forge.report(String(e));
     }

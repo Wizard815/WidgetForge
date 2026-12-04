@@ -204,6 +204,7 @@ mod tests {
             shortcuts: Mutex::new(crate::shell::Shortcuts::default()),
             pending_imports: Mutex::new(vec![]),
             drawers_open: Mutex::new(Default::default()),
+            macro_queue: Mutex::new(HashMap::new()),
         }
     }
 

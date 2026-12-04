@@ -7,6 +7,8 @@
   import { bind, bindDeep, effectiveSettings, shiftToZone } from "../lib/bindings.js";
   import { parseFeed, parseIcs } from "../lib/parsers.js";
   import { sunAndMoon } from "../lib/astro.js";
+  import { macroActions, actionKey } from "../lib/macros.js";
+  import { performAction } from "../lib/actions.js";
   import Block from "./Block.svelte";
   import HtmlFrame from "./HtmlFrame.svelte";
 
@@ -264,7 +266,39 @@
     if (src.manual) setTimeout(refreshAll, Number(src.refresh_after ?? 400));
   }
 
-  setContext("forge", {
+  // Blocks with their own buttons (Timer, Radio) register what a macro may press.
+  const blockActions = new Map();
+  function onBlockAction(name, fn) {
+    blockActions.set(name, fn);
+    return () => blockActions.get(name) === fn && blockActions.delete(name);
+  }
+
+  // A macro (key combo or `--macro`) for this widget, sent on by the Host.
+  let macroArmed = null;
+  async function onMacro(e) {
+    const { instance: target, action, arg } = e.detail ?? {};
+    if (target !== instance.id) return;
+    try {
+      if (action === "@refresh") return refreshAll();
+      const found = macroActions(manifest, instance).find((a) => actionKey(a.action, a.arg) === actionKey(action, arg));
+      if (!found) throw "This widget no longer has the button that macro presses.";
+      // Buttons that ask "Sure?" need the macro pressed twice within 3 seconds.
+      if (bind(found.confirm, ctx)) {
+        const k = actionKey(action, arg);
+        if (macroArmed !== k) {
+          macroArmed = k;
+          setTimeout(() => macroArmed === k && (macroArmed = null), 3000);
+          throw `“${found.label}”: press the macro again to confirm.`;
+        }
+        macroArmed = null;
+      }
+      await performAction(forge, { action, arg }, ctx);
+    } catch (err) {
+      forge.report(String(err));
+    }
+  }
+
+  const forge = {
     instanceId: untrack(() => instance.id),
     widgetId: untrack(() => manifest.id),
     refresh: refreshAll,
@@ -274,7 +308,14 @@
       actionError = msg;
       setTimeout(() => (actionError = ""), 5000);
     },
-  });
+    onBlockAction,
+    blockAction: (name) => {
+      const fn = blockActions.get(name);
+      if (fn) fn();
+      return !!fn;
+    },
+  };
+  setContext("forge", forge);
 
   // Restart sources when the settings change (a new city, a new URL, ...).
   let settingsKey = $derived(JSON.stringify(settings));
@@ -289,8 +330,10 @@
     start();
     // Signing in or out of Discord in the Hub refreshes Discord widgets at once.
     const off = sources.some(([, s]) => s.source === "discord") ? listen("discord-changed", refreshAll) : null;
+    window.addEventListener("wf-macro", onMacro);
     return () => {
       stop();
+      window.removeEventListener("wf-macro", onMacro);
       off?.then((f) => f());
     };
   });
