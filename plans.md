@@ -283,8 +283,11 @@ Not in the demo yet: Steam, assistant, Windows/macOS test. (Sign-in autostart is
   message, save, Test).
 - Found: Ctrl+Alt+F1–F12 can be taken by the X server (switching consoles); use F13–F24 or
   letters.
+- Tested later the same day, real app on :20: a "Clear history" (Screen Time, asks "Sure?")
+  macro did nothing on the first press and cleared on the second; a drawer macro slid the Clock
+  drawer open (18×110 handle → 220×286) and closed again.
 - NOT tested: a real macro keyboard or Stream Deck; Wayland (global keys may not work there:
-  use `--macro`); the drawer and "press twice" macros in the real app window; Windows/macOS.
+  use `--macro`); Windows/macOS.
 
 ## Owner must decide / provide
 
