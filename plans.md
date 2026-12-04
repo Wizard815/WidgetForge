@@ -248,7 +248,7 @@ Not in the demo yet: Steam, assistant, Windows/macOS test. (Sign-in autostart is
 - App code: https://github.com/Wizard815/WidgetForge (public, existing repo). The new code is one
   commit on top of the old M1 history; the old Apache-2.0 LICENSE is kept.
 - Catalog: https://github.com/Wizard815/widgetforge-widgets (public). GitHub Pages serves
-  https://wizard815.github.io/widgetforge-widgets/index.json (live, 0 widgets so far).
+  https://wizard815.github.io/widgetforge-widgets/index.json (live).
 - DEFAULT_INDEX in registry.rs now points at that catalog; installer rebuilt.
 - Fixed: the catalog build failed when there were no widgets (output folder not made).
 - Commits use the GitHub noreply address. RULES.md still says "local git only": owner to update.
@@ -288,6 +288,19 @@ Not in the demo yet: Steam, assistant, Windows/macOS test. (Sign-in autostart is
   drawer open (18×110 handle → 220×286) and closed again.
 - NOT tested: a real macro keyboard or Stream Deck; Wayland (global keys may not work there:
   use `--macro`); Windows/macOS.
+
+### Pass 13 (2026-12-04): every widget in the public catalog
+
+- The other 59 built-in widgets were copied into widgetforge-widgets as `wizard815.<name>`
+  (pull request #3, squash-merged). The catalog now lists all 60. No icons yet (owner still
+  checking them); descriptions start with PLACEHOLDER.
+- Tested on Linux: catalog checks pass for all 60; the app's install code downloaded, checked
+  and opened every package from the live GitHub Pages catalog; all 59 new ones loaded as
+  add-ons in the real app (throwaway profile, hidden display) with no widget errors.
+- Note: in Browse they show next to the built-in versions (same widgets, different id).
+- Forgejo runners: skipped at the owner's request. Keep working in the local repo.
+- NOT tested: each widget's live behaviour after installing from Browse (needs the owner's
+  settings, keys and services); Browse → Install clicked in the real window.
 
 ## Owner must decide / provide
 
