@@ -256,8 +256,11 @@ Not in the demo yet: Steam, assistant, Windows/macOS test. (Sign-in autostart is
   A good widget passed the checks; a broken one (forge. id, wrong folder, bad version) failed
   with clear messages. The core installed that widget from a locally built catalog
   (`a_built_catalog_installs`, served from 127.0.0.1).
-- NOT tested: Browse in the real app window against the live catalog (it has 0 widgets);
-  a package served from GitHub Pages itself.
+- 2026-12-03: first catalog widget published: wizard815.day-progress 1.0.0 (copy of the
+  built-in Day Progress, no icon until the owner checks the icons, wording PLACEHOLDER).
+  Pull request #2: checks passed, squash-merged, Pages deployed. The core's install test
+  passed against the live https catalog (download, checksum, open package: 4 files).
+- NOT tested: clicking Browse → Install in the real app window.
 
 ## Owner must decide / provide
 
