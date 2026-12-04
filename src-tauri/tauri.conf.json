@@ -10,18 +10,7 @@
     "frontendDist": "../dist"
   },
   "app": {
-    "windows": [
-      {
-        "label": "hub",
-        "title": "WidgetForge",
-        "url": "hub.html",
-        "width": 1000,
-        "height": 680,
-        "minWidth": 720,
-        "minHeight": 480,
-        "visible": false
-      }
-    ],
+    "windows": [],
     "security": {
       "csp": null
     }

@@ -39,6 +39,19 @@ Windows first, with macOS and Linux from the same code.
 - **Built-in widgets**: Clock, System Monitor, Sticky Notes, To-do, Quick Links, and Day
   Progress (an HTML/JS example).
 
+## How light is it
+
+Measured on Linux (WebKitGTK, software drawing, no GPU), idle, after the 2026-12-04 pass:
+
+| Widgets open | Memory (all processes) | CPU (one core) |
+|---|---|---|
+| 1 | ~310 MB | ~1.5% |
+| 6 | ~475 MB | ~5% |
+| 12 | ~675 MB | ~9% |
+
+Each extra widget costs about 33 MB. The Hub adds about 150 MB only while it is open; closing
+it frees that and WidgetForge stays in the tray. No GPU is needed. Steam is not needed.
+
 ## Run it
 
 You need Node 22+, Rust (stable) and the

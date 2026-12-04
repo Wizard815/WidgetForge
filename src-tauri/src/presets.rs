@@ -205,6 +205,7 @@ mod tests {
             pending_imports: Mutex::new(vec![]),
             drawers_open: Mutex::new(Default::default()),
             macro_queue: Mutex::new(HashMap::new()),
+            hub_focus: Mutex::new(None),
         }
     }
 

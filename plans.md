@@ -302,6 +302,31 @@ Not in the demo yet: Steam, assistant, Windows/macOS test. (Sign-in autostart is
 - NOT tested: each widget's live behaviour after installing from Browse (needs the owner's
   settings, keys and services); Browse → Install clicked in the real window.
 
+### Pass 14 (2026-12-04): speed, memory, UI clean-up
+
+- Measured on Linux, hidden display, software drawing (no GPU), idle, throwaway profiles.
+  Before: 6 widgets = 918 MB, 48% of one core. After: 6 widgets = 475 MB, 5%.
+  1 widget = 308 MB / 1.4%; 12 widgets = 674 MB / 9%. About 33 MB per extra widget.
+- Fixes:
+  - Gauge and bar animations replayed every second; with software drawing that cost ~40% CPU
+    (System Monitor alone: 45% → 6%). Removed those animations.
+  - Linux: widget windows now share one web process (`with_related_view`), instead of ~110 MB
+    each. A widget's page crash could now take others with it (they reload when reopened).
+  - The Hub is made only when opened and closed for real (was always loaded, hidden): saves
+    ~110–150 MB while you only use widgets. The app stays in the tray (only Quit exits).
+  - Macro bug found while testing: a button macro for a widget in a closed drawer was lost; the
+    drawer now slides open first.
+- UI: Desktop rows tidied (name + actions, then labelled Place / Shape / Layer options);
+  shared Hub styles moved to src/hub/hub.css so every page matches (Browse buttons were
+  unstyled); Browse marks catalog copies of built-in widgets "Also built in" and can hide them.
+- Checked: Steam is not used anywhere; sign-in start is the autostart plugin (`--background`).
+- Tested: 41 Rust + 39 JS tests; real app on :20: 6/12 widgets draw correctly with the shared
+  process; Hub opens from a second launch, closes fully, app keeps running; macros still work
+  (key on a closed drawer, `--macro` hide and reopen). Hub pages clicked through in the browser
+  with a fake core, at 1000×680 and 720×560.
+- NOT tested: numbers on a real desktop with a GPU (should be lower CPU); sign-in start after a
+  real log-in; Windows and macOS (code paths exist, never built or run there).
+
 ## Owner must decide / provide
 
 - App icon. `src-tauri/icons/` holds an on-purpose ugly checkerboard stand-in.

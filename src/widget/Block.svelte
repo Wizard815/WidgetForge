@@ -321,12 +321,12 @@
   .gauge { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .gauge svg { width: 100%; max-width: 110px; }
   .gauge .track { fill: none; stroke: color-mix(in srgb, currentColor 12%, transparent); stroke-width: 8; }
-  .gauge .fill { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dasharray 0.5s; }
+  .gauge .fill { fill: none; stroke-width: 8; stroke-linecap: round; }
   .gauge text { fill: currentColor; font-size: 15px; font-weight: 600; }
   .bar .top { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 12px; gap: 8px; }
   .bar .top span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .bar .track { height: 7px; border-radius: 4px; background: color-mix(in srgb, currentColor 12%, transparent); overflow: hidden; }
-  .bar .fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
+  .bar .fill { height: 100%; border-radius: 4px; }
   .list { margin: 0; padding-left: 18px; }
   .empty { opacity: 0.55; font-size: 12px; padding: 6px 0; }
   .table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }

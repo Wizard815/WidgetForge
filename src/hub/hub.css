@@ -1,0 +1,27 @@
+/* Shared Hub look: every Hub page uses these. Page-specific styles stay in each page. */
+header h1 { margin: 0 0 4px; font-size: 22px; }
+header p { margin: 0 0 18px; opacity: 0.65; }
+h2 { font-size: 15px; margin: 22px 0 8px; }
+button {
+  padding: 6px 12px;
+  border: 1px solid #2c3548;
+  border-radius: 8px;
+  background: #1b2230;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #242d3f; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: #2a4f8a; border-color: #3765ad; }
+button.primary:hover:not(:disabled) { background: #3360a3; }
+button.danger:hover:not(:disabled) { background: #5a2430; border-color: #7a3040; }
+button.link { border: 0; background: none; color: #7cc4ff; padding: 0; text-decoration: underline; }
+select, input[type="text"], input[type="search"], input[type="url"], input[type="number"], input:not([type]), textarea {
+  padding: 5px 8px;
+  border: 1px solid #2c3548;
+  border-radius: 8px;
+  background: #1b2230;
+}
+select:focus, input:focus, textarea:focus { border-color: #7cc4ff; outline: none; }
+.muted { opacity: 0.65; }
+.error { color: #ffb4b4; }
+.note { color: #9fe6b8; }

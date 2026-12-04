@@ -93,6 +93,10 @@
     api.appPaths().then((p) => {
       paths = p;
       if (p.start_section && SECTIONS.some((s) => s.id === p.start_section)) section = p.start_section;
+      if (p.start_instance) {
+        section = "desktop";
+        expanded = p.start_instance;
+      }
     });
     const stops = [
       listen("layout-changed", refresh),
@@ -155,72 +159,69 @@
           {@const w = byId[inst.widget_id]}
           {@const isStack = !!w?.manifest.ui?.stack}
           <div class="row" class:hidden={!inst.open && !inst.parent} class:child={!!inst.parent}>
+            <!-- Line 1: name and actions. Line 2: labelled options. PLACEHOLDER wording. -->
             <div class="line">
-              {#if w?.manifest.icon}<img class="icon" src={widgetFile(w.id, w.manifest.icon)} alt="" />{/if}
+              {#if w?.manifest.icon}<img class="icon" src={widgetFile(w.id, w.manifest.icon)} alt="" />{:else}<div class="icon letter">{(w?.manifest.name ?? "?").charAt(0)}</div>{/if}
               <div class="name">
                 <strong>{titleOf(inst)}</strong>
                 <small>
-                  {inst.parent ? "In a stack" : inst.open ? "Showing" : "Hidden"}{w ? "" : " · widget missing"}
+                  {inst.parent ? "In a stack" : inst.open ? "Showing" : "Hidden"}{w ? "" : " · widget missing"}{inst.mode === "drawer" && !inst.parent ? " · drawer" : ""}
                 </small>
               </div>
+              <div class="actions">
+                {#if !inst.parent}
+                  <button onclick={() => act(() => api.showInstance(inst.id, !inst.open))}>{inst.open ? "Hide" : "Show"}</button>
+                {/if}
+                <button class:on={expanded === inst.id} onclick={() => (expanded = expanded === inst.id ? null : inst.id)}>Settings</button>
+                <button title="Bind a key or command to one of this widget's buttons" onclick={() => { macroFor = inst.id; section = "settings"; }}>Macro…</button>
+                <button class="danger" onclick={() => act(() => api.removeInstance(inst.id))}>Remove</button>
+              </div>
+            </div>
+            <div class="options">
               {#if !isStack && stacks.length}
-                <select
-                  title="Show this widget inside a stack"
-                  value={inst.parent ?? ""}
-                  onchange={(e) => act(() => api.moveToStack(inst.id, e.currentTarget.value))}
-                >
-                  <option value="">Own window</option>
-                  {#each stacks as st}<option value={st.id}>Stack: {titleOf(st)}</option>{/each}
-                </select>
+                <label class="field" title="Show this widget in its own window or inside a stack">
+                  <span>Place</span>
+                  <select value={inst.parent ?? ""} onchange={(e) => act(() => api.moveToStack(inst.id, e.currentTarget.value))}>
+                    <option value="">Own window</option>
+                    {#each stacks as st}<option value={st.id}>Stack: {titleOf(st)}</option>{/each}
+                  </select>
+                </label>
               {/if}
               {#if !inst.parent && !isStack}
-                <!-- Shape: a floating tile, or a drawer on a screen edge. PLACEHOLDER wording. -->
-                <select
-                  title="Shape"
-                  value={inst.mode === "drawer" ? `drawer:${inst.edge ?? "right"}` : "tile"}
-                  onchange={(e) => {
-                    const v = e.currentTarget.value;
-                    const patch = v === "tile" ? { mode: "tile" } : { mode: "drawer", edge: v.split(":")[1], layer: "top" };
-                    act(() => api.updateInstance(inst.id, patch));
-                  }}
-                >
-                  <option value="tile">Floating</option>
-                  <option value="drawer:left">Drawer, left edge</option>
-                  <option value="drawer:right">Drawer, right edge</option>
-                  <option value="drawer:top">Drawer, top edge</option>
-                  <option value="drawer:bottom">Drawer, bottom edge</option>
-                </select>
+                <label class="field" title="A floating tile, or a drawer that hides at a screen edge">
+                  <span>Shape</span>
+                  <select
+                    value={inst.mode === "drawer" ? `drawer:${inst.edge ?? "right"}` : "tile"}
+                    onchange={(e) => {
+                      const v = e.currentTarget.value;
+                      const patch = v === "tile" ? { mode: "tile" } : { mode: "drawer", edge: v.split(":")[1], layer: "top" };
+                      act(() => api.updateInstance(inst.id, patch));
+                    }}
+                  >
+                    <option value="tile">Floating</option>
+                    <option value="drawer:left">Drawer, left edge</option>
+                    <option value="drawer:right">Drawer, right edge</option>
+                    <option value="drawer:top">Drawer, top edge</option>
+                    <option value="drawer:bottom">Drawer, bottom edge</option>
+                  </select>
+                </label>
               {/if}
               {#if !inst.parent}
-              <select
-                value={inst.layer}
-                onchange={(e) => act(() => api.updateInstance(inst.id, { layer: e.currentTarget.value }))}
-              >
-                {#each LAYERS as l}<option value={l.id}>{l.name}</option>{/each}
-              </select>
-              <label class="check" title="Open this widget when WidgetForge starts">
-                <input
-                  type="checkbox"
-                  checked={inst.start_with_app}
-                  onchange={(e) => act(() => api.updateInstance(inst.id, { start_with_app: e.currentTarget.checked }))}
-                />
-                Start with app
-              </label>
-              <label class="check">
-                <input
-                  type="checkbox"
-                  checked={inst.locked}
-                  onchange={(e) => act(() => api.updateInstance(inst.id, { locked: e.currentTarget.checked }))}
-                />
-                Lock
-              </label>
-              <button onclick={() => act(() => api.showInstance(inst.id, !inst.open))}>
-                {inst.open ? "Hide" : "Show"}
-              </button>
+                <label class="field" title="Behind other windows, like them, or always in front">
+                  <span>Layer</span>
+                  <select value={inst.layer} onchange={(e) => act(() => api.updateInstance(inst.id, { layer: e.currentTarget.value }))}>
+                    {#each LAYERS as l}<option value={l.id}>{l.name}</option>{/each}
+                  </select>
+                </label>
+                <label class="check" title="Open this widget when WidgetForge starts">
+                  <input type="checkbox" checked={inst.start_with_app} onchange={(e) => act(() => api.updateInstance(inst.id, { start_with_app: e.currentTarget.checked }))} />
+                  Start with app
+                </label>
+                <label class="check" title="Stop it from being moved or resized by accident">
+                  <input type="checkbox" checked={inst.locked} onchange={(e) => act(() => api.updateInstance(inst.id, { locked: e.currentTarget.checked }))} />
+                  Lock position
+                </label>
               {/if}
-              <button onclick={() => (expanded = expanded === inst.id ? null : inst.id)}>Settings</button>
-              <button title="Bind a key or command to one of this widget's buttons" onclick={() => { macroFor = inst.id; section = "settings"; }}>Macro…</button>
-              <button class="danger" onclick={() => act(() => api.removeInstance(inst.id))}>Remove</button>
             </div>
             {#if expanded === inst.id && w}
               <div class="settings">
@@ -379,28 +380,20 @@
   nav button:hover { background: #1e2533; }
   nav button.active { background: #26304a; }
   main { flex: 1; overflow: auto; padding: 24px 28px; }
-  header h1 { margin: 0 0 4px; font-size: 22px; }
-  header p { margin: 0 0 18px; opacity: 0.65; }
-  h2 { font-size: 15px; margin: 22px 0 8px; }
-  button {
-    padding: 6px 12px;
-    border: 1px solid #2c3548;
-    border-radius: 8px;
-    background: #1b2230;
-    cursor: pointer;
-  }
-  button:hover { background: #242d3f; }
-  button.primary { background: #2a4f8a; border-color: #3765ad; }
-  button.danger:hover { background: #5a2430; border-color: #7a3040; }
-  button.link { border: 0; background: none; color: #7cc4ff; padding: 0; text-decoration: underline; }
-  select { padding: 5px 8px; border: 1px solid #2c3548; border-radius: 8px; background: #1b2230; }
   .message { padding: 10px 12px; margin-bottom: 14px; border-radius: 8px; background: #4a1f28; }
   .empty { opacity: 0.8; padding: 20px 0; }
   .list { display: flex; flex-direction: column; gap: 8px; }
   .row { border: 1px solid #222a3a; border-radius: 10px; background: #141925; }
   .row.hidden { opacity: 0.6; }
   .row.child { margin-left: 28px; border-left: 3px solid #3a4870; }
-  .line { display: flex; align-items: center; gap: 8px; padding: 10px 12px; flex-wrap: wrap; }
+  .line { display: flex; align-items: center; gap: 10px; padding: 10px 12px 6px; flex-wrap: wrap; }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .actions button.on { background: #242d3f; border-color: #3a4870; }
+  .options { display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; padding: 0 12px 10px 50px; font-size: 13px; }
+  .options:empty { display: none; }
+  .field { display: flex; align-items: center; gap: 6px; }
+  .field span { opacity: 0.6; font-size: 12px; }
+  .icon.letter { display: grid; place-items: center; border-radius: 7px; background: #222a3a; font-weight: 600; font-size: 14px; }
   .name { flex: 1; min-width: 120px; display: flex; flex-direction: column; }
   .name small, .card small { opacity: 0.6; }
   .icon { width: 28px; height: 28px; }

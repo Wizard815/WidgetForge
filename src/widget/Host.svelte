@@ -116,8 +116,17 @@
     if (!list.length) return;
     await tick();
     for (const m of list) {
-      if (m.action === "@drawer") setDrawer(!drawerOpen);
-      else window.dispatchEvent(new CustomEvent("wf-macro", { detail: m }));
+      if (m.action === "@drawer") {
+        await setDrawer(!drawerOpen);
+        continue;
+      }
+      // A closed drawer has no widget loaded: open it so the button exists.
+      if (isDrawer && !drawerOpen) {
+        await setDrawer(true);
+        await tick();
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      window.dispatchEvent(new CustomEvent("wf-macro", { detail: m }));
     }
   }
 

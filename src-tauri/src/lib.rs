@@ -57,6 +57,8 @@ pub struct AppState {
     drawers_open: Mutex<std::collections::HashSet<String>>,
     /// Macros waiting for a widget window to collect them, by window instance id.
     macro_queue: Mutex<HashMap<String, Vec<Value>>>,
+    /// The widget the Hub should show when it opens (a widget's ⚙ button).
+    hub_focus: Mutex<Option<String>>,
 }
 
 struct Placement {
@@ -166,24 +168,60 @@ pub(crate) fn open_window(app: &AppHandle, inst: &Instance) -> Result<(), String
     } else {
         (inst.x, inst.y, inst.w, inst.h, min_w, min_h)
     };
-    let window = WebviewWindowBuilder::new(app, &label, WebviewUrl::App("widget.html".into()))
+    let (rect, min) = ((px, py, pw, ph), (mw, mh));
+    let layer = inst.layer.clone();
+    let finish = move |app: &AppHandle, built: tauri::Result<WebviewWindow>| -> Result<(), String> {
+        let window = built.map_err(|e| e.to_string())?;
+        app.state::<AppState>().placements.lock().unwrap().insert(
+            window.label().to_string(),
+            Placement { requested: (px, py), opened: Instant::now(), offset: None },
+        );
+        apply_layer(&window, &layer);
+        Ok(())
+    };
+
+    // Linux: widget windows share one web process (each would otherwise cost
+    // about 100 MB). The new window is made "related" to an open widget window;
+    // that has to happen on the main thread, so it is finished there.
+    #[cfg(target_os = "linux")]
+    {
+        let anchor = app
+            .webview_windows()
+            .into_iter()
+            .find(|(l, _)| l.starts_with(WIDGET_PREFIX))
+            .map(|(_, w)| w);
+        if let Some(anchor) = anchor {
+            let app2 = app.clone();
+            return anchor
+                .with_webview(move |view| {
+                    let built = widget_builder(&app2, &label, &name, rect, min).with_related_view(view.inner()).build();
+                    if let Err(e) = finish(&app2, built) {
+                        eprintln!("could not open a widget window: {e}");
+                    }
+                })
+                .map_err(|e| e.to_string());
+        }
+    }
+    finish(app, widget_builder(app, &label, &name, rect, min).build())
+}
+
+fn widget_builder<'a>(
+    app: &'a AppHandle,
+    label: &str,
+    name: &str,
+    (x, y, w, h): (f64, f64, f64, f64),
+    (min_w, min_h): (f64, f64),
+) -> WebviewWindowBuilder<'a, tauri::Wry, AppHandle> {
+    WebviewWindowBuilder::new(app, label, WebviewUrl::App("widget.html".into()))
         .title(name)
-        .inner_size(pw, ph)
-        .min_inner_size(mw, mh)
-        .position(px, py)
+        .inner_size(w, h)
+        .min_inner_size(min_w, min_h)
+        .position(x, y)
         .decorations(false)
         .transparent(true)
         .shadow(false)
         .skip_taskbar(true)
         .resizable(true)
-        .build()
-        .map_err(|e| e.to_string())?;
-    state.placements.lock().unwrap().insert(
-        label,
-        Placement { requested: (px, py), opened: Instant::now(), offset: None },
-    );
-    apply_layer(&window, &inst.layer);
-    Ok(())
 }
 
 pub(crate) fn notify_hub(app: &AppHandle) {
@@ -201,11 +239,25 @@ fn notify_stack(app: &AppHandle, stack_id: &str) {
     let _ = app.emit_to(format!("{WIDGET_PREFIX}{stack_id}"), "stack-changed", ());
 }
 
+/// Opens the Hub. It is made only when needed and closed for real when you
+/// close it, so widgets alone don't keep a second web page (~100 MB) around.
 pub(crate) fn show_hub(app: &AppHandle) {
     if let Some(hub) = app.get_webview_window("hub") {
         let _ = hub.show();
         let _ = hub.unminimize();
         let _ = hub.set_focus();
+        return;
+    }
+    let built = WebviewWindowBuilder::new(app, "hub", WebviewUrl::App("hub.html".into()))
+        .title("WidgetForge")
+        .inner_size(1000.0, 680.0)
+        .min_inner_size(720.0, 480.0)
+        .build();
+    match built {
+        Ok(hub) => {
+            let _ = hub.set_focus();
+        }
+        Err(e) => eprintln!("could not open the Hub: {e}"),
     }
 }
 
@@ -507,7 +559,9 @@ fn update_instance(app: AppHandle, state: State<AppState>, id: String, patch: Va
 }
 
 #[tauri::command]
-fn open_hub(app: AppHandle, instance_id: Option<String>) {
+fn open_hub(app: AppHandle, state: State<AppState>, instance_id: Option<String>) {
+    // A Hub that is still loading asks for this in app_paths.
+    *state.hub_focus.lock().unwrap() = instance_id.clone();
     show_hub(&app);
     if let Some(id) = instance_id {
         let _ = app.emit_to("hub", "focus-instance", id);
@@ -531,6 +585,7 @@ fn app_paths(state: State<AppState>) -> Value {
         "discord_client_id": discord::client_id(&state),
         // `--section=builder` opens the Hub on that page (shortcuts, testing).
         "start_section": std::env::args().find_map(|a| a.strip_prefix("--section=").map(String::from)),
+        "start_instance": state.hub_focus.lock().unwrap().take(),
     })
 }
 
@@ -970,6 +1025,7 @@ pub fn run() {
                 pending_imports: Mutex::new(Vec::new()),
                 drawers_open: Mutex::new(Default::default()),
                 macro_queue: Mutex::new(HashMap::new()),
+                hub_focus: Mutex::new(None),
                 system: Mutex::new(SystemSource::new().map_err(|e| eprintln!("system info: {e}")).ok()),
             });
 
@@ -1026,12 +1082,7 @@ pub fn run() {
         })
         .on_window_event(|window, event| {
             if window.label() == "hub" {
-                // Closing the Hub hides it to the tray.
-                if let WindowEvent::CloseRequested { api, .. } = event {
-                    api.prevent_close();
-                    let _ = window.hide();
-                }
-                return;
+                return; // closing the Hub closes it; WidgetForge stays in the tray
             }
             track_geometry(window, event);
         })
@@ -1110,6 +1161,15 @@ pub fn run() {
             registry::set_registry_url,
             registry::registry_download,
         ])
-        .run(tauri::generate_context!())
+        .build(tauri::generate_context!())
+        .map(|app| {
+            app.run(|_, event| {
+                // Keep running in the tray when the last window closes; only Quit
+                // (which gives an exit code) ends WidgetForge.
+                if let tauri::RunEvent::ExitRequested { api, code: None, .. } = event {
+                    api.prevent_exit();
+                }
+            })
+        })
         .expect("error while running WidgetForge");
 }

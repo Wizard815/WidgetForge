@@ -22,6 +22,12 @@
   let address = $state("");
 
   let installed = $derived(Object.fromEntries(widgets.map((w) => [w.id, w])));
+  // A catalog copy of a widget that already ships with WidgetForge (same name after the dot).
+  const builtInTwin = (w) => {
+    const twin = installed[`forge.${String(w.id).split(".").slice(1).join(".")}`];
+    return twin?.source === "built-in" && twin.id !== w.id ? twin : null;
+  };
+  let hideBuiltIn = $state(false);
   let categories = $derived([...new Set((catalog?.widgets ?? []).map((w) => w.category))].sort());
   const stateOf = (w) => {
     const mine = installed[w.id];
@@ -35,6 +41,7 @@
       (w) =>
         (!category || w.category === category) &&
         (!onlyUpdates || stateOf(w) === "update") &&
+        (!hideBuiltIn || !builtInTwin(w)) &&
         (!q || `${w.name} ${w.description} ${w.author} ${w.id}`.toLowerCase().includes(q)),
     );
   });
@@ -122,6 +129,7 @@
       <option value="">All kinds</option>
       {#each categories as c}<option value={c}>{c}</option>{/each}
     </select>
+    <label class="check" title="Hide catalog copies of widgets WidgetForge already has"><input type="checkbox" bind:checked={hideBuiltIn} /> Hide ones already built in</label>
     {#if updates}
       <label class="check"><input type="checkbox" bind:checked={onlyUpdates} /> Updates only ({updates})</label>
     {/if}
@@ -139,6 +147,7 @@
         </div>
         <p>{w.description}</p>
         <div class="chips">
+          {#if builtInTwin(w)}<span class="chip twin" title="WidgetForge already has this widget built in; this is a separate copy you can change or keep apart">Also built in</span>{/if}
           {#each permissionChips(w.permissions) as c}<span class="chip">{c}</span>{/each}
           {#if w.html}<span class="chip">own web page</span>{/if}
         </div>
@@ -190,6 +199,7 @@
   .letter { display: grid; place-items: center; background: #26304a; font-weight: 700; font-size: 18px; }
   .chips { display: flex; flex-wrap: wrap; gap: 4px; }
   .chip { font-size: 11px; padding: 2px 7px; border-radius: 10px; background: #222a3a; }
+  .chip.twin { background: #2b3a55; color: #b9d7ff; }
   .row { display: flex; gap: 8px; align-items: center; }
   .row .primary { flex: 1; }
   .have { flex: 1; font-size: 13px; color: #6cf0a0; }
