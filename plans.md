@@ -346,7 +346,10 @@ Not in the demo yet: Steam, assistant, Windows/macOS test. (Sign-in autostart is
 - Tested: 41 JS + 41 Rust tests (new: key pictures exist, every widget has an icon); real app
   on :20: Hub shows icons and key pictures, Macro Pad draws its tiles; tile click checked in the
   browser with a fake core (sends the right macro). Screenshots in docs/demo/.
-- NOT done: catalog copies (wizard815.*) still have no icons and no Macro Pad (needs a push).
+- Published the same day (owner: "Yes, publish"): catalog pull request #4, squash-merged. All
+  61 catalog widgets have their @icons icon and an ICON-LICENSE.txt; the 60 copies are now 1.0.1
+  (installed ones offer an update); wizard815.macro-pad is new. Live index, icons and all 61
+  packages checked and installed by the app's install test from the live site.
 
 ## Owner must decide / provide
 
