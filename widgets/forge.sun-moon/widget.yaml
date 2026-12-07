@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Sunrise, sunset, day length and golden hour for your city (in its own time), and tonight's moon phase. Worked out on this computer; only the city lookup goes online (Open-Meteo).
 category: info
+icon: icon.svg
 
 window:
   size: [260, 230]

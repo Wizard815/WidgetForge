@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Your open tasks from Todoist (today and overdue, with a tick to finish them), Linear (assigned to you) or Jira (assigned to you, not done).
 category: productivity
+icon: icon.svg
 
 window:
   size: [320, 240]

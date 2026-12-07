@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: Graphics card load, memory and temperature, CPU temperature, and battery. Shows what this computer reports.
 category: system
+icon: icon.svg
 
 window:
   size: [280, 260]

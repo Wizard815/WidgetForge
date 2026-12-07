@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: A calculator. Type or click; Enter for the answer.
 category: productivity
+icon: icon.svg
 
 window:
   size: [230, 330]

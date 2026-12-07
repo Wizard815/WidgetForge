@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Convert units (length, weight, temperature, volume, speed, area, data, time) and currencies. Currency rates come from Frankfurter, free and updated daily.
 category: tools
+icon: icon.svg
 
 window:
   size: [260, 230]

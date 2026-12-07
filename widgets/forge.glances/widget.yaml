@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: CPU, memory, swap, disks and uptime of another computer or server running Glances in web-server mode (glances -w). Add one per server.
 category: system
+icon: icon.svg
 
 window:
   size: [280, 230]

@@ -1092,6 +1092,8 @@ pub fn run() {
             macros::get_macros,
             macros::set_macros,
             macros::run_macro,
+            macros::widget_macros,
+            macros::widget_run_macro,
             reload_widgets,
             list_instances,
             add_instance,

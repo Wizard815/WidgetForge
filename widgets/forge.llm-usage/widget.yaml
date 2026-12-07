@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: What your AI API keys have spent today and this month. OpenRouter works with a normal key; Anthropic and OpenAI need an organization Admin key. Add one per provider, or stack them.
 category: info
+icon: icon.svg
 
 window:
   size: [280, 170]

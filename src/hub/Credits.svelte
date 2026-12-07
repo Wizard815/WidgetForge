@@ -84,7 +84,7 @@
 <p class="muted">Feeds, calendars and services you add yourself belong to their owners.</p>
 
 <h2>Art</h2>
-<p class="muted">The app icon is a temporary stand-in. Widget icons: to be credited once their source is confirmed.</p>
+<p class="muted">The app icon is a temporary stand-in. Widget icons: @icons by Valentin Fossati (Voxybuns) and contributors, MIT license.</p>
 
 <h2>Third-party software ({packages.length})</h2>
 {#if error}<p class="error">{error}</p>{/if}

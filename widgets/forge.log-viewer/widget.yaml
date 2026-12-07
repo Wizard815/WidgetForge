@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: The newest lines of a log file, or of a command such as journalctl, with errors in red and warnings in yellow.
 category: dev
+icon: icon.svg
 
 window:
   size: [420, 240]

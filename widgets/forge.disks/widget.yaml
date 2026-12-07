@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: Every drive with free space, type, and live read/write speed.
 category: system
+icon: icon.svg
 
 window:
   size: [340, 220]

@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Which apps you used today and for how long. Recorded on this computer only, never sent anywhere; time away from the keyboard is not counted. Works on Windows and Linux (X11).
 category: system
+icon: icon.svg
 
 window:
   size: [300, 260]

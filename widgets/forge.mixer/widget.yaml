@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: Volume for each app and each output, mute buttons, and switching speakers or headphones. Linux (PipeWire or PulseAudio) for now.
 category: media
+icon: icon.svg
 
 window:
   size: [300, 260]

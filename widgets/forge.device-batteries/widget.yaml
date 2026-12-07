@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Battery levels of your wireless mouse, keyboard, headphones, controller and phone (through KDE Connect). Linux for now, through UPower.
 category: system
+icon: icon.svg
 
 window:
   size: [260, 170]

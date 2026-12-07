@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: The Discord servers you are in, with how many people are online. Sign in once in WidgetForge → Settings. Click a server to open it in Discord.
 category: social
+icon: icon.svg
 
 window:
   size: [290, 340]

@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Whether a Minecraft (Java edition) server is up, how many players are on and who, its version and message of the day.
 category: games
+icon: icon.svg
 
 window:
   size: [280, 170]

@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: The last 25 things you copied. Click one to copy it again. Kept in memory only; never saved to disk.
 category: productivity
+icon: icon.svg
 
 window:
   size: [280, 300]

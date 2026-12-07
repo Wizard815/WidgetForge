@@ -275,6 +275,7 @@ pub fn describe_permissions(m: &Value) -> Vec<String> {
         ("mail", "Check your mailbox"),
         ("activity", "Record which apps you use (kept on this computer)"),
         ("notify", "Show desktop notifications"),
+        ("macros", "See and run your macros"),
         ("launch", "Open files from the folder you choose"),
     ] {
         if p[flag] == true {

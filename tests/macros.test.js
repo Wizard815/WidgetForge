@@ -90,3 +90,24 @@ test("key combos", () => {
   assert.ok(keysOf({ key: "a", code: "KeyA" }).error);
   assert.deepEqual(keysOf({ key: "é", code: "Digit2", ctrlKey: true }), { keys: "Ctrl+2" });
 });
+
+import { keyCaps } from "../src/lib/keycaps.js";
+import { existsSync } from "node:fs";
+test("key combos become key pictures that exist; unknown keys stay text", () => {
+  const caps = keyCaps("Ctrl+Alt+Shift+Super+K+7+F5+Space+Up");
+  assert.deepEqual(caps.map((c) => c.src?.replace("/keys/", "")), [
+    "ctrl.png", "alt.png", "shift.png", "win.png", "k.png", "7.png", "f5.png", "space.png", "arrow_up.png",
+  ]);
+  for (const c of caps) assert.ok(existsSync(`public${c.src}`), c.src);
+  assert.equal(keyCaps("Ctrl+F13")[1].src, null);
+  assert.deepEqual(keyCaps(""), []);
+});
+
+test("every built-in widget has an icon file that exists", () => {
+  const all = builtIns();
+  if (!all) return;
+  for (const [path, m] of Object.entries(all)) {
+    assert.ok(m.icon, path);
+    assert.ok(existsSync(path.replace("widget.yaml", m.icon)), path);
+  }
+});

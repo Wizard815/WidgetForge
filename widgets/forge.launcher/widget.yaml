@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: A folder's files, folders and app shortcuts as tiles; click one to open it. Point it at a folder of shortcuts to make an app launcher.
 category: tools
+icon: icon.svg
 
 window:
   size: [320, 220]

@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: All your homelab services as green or red tiles in one widget, with response times. Web addresses are checked with a request; tcp://host:port checks that a port is open.
 category: system
+icon: icon.svg
 
 window:
   size: [340, 200]

@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: A grid of buttons that each run a command you type, like a Stream Deck on your desktop. Restart a service, start a backup, open a project. Only commands you type yourself are run.
 category: system
+icon: icon.svg
 
 window:
   size: [300, 170]

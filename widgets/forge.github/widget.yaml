@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Your GitHub notifications, pull requests waiting for your review, and the latest CI runs of a repository you pick.
 category: dev
+icon: icon.svg
 
 window:
   size: [340, 280]

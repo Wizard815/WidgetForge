@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Every temperature, fan speed and power reading your hardware reports. Linux for now.
 category: system
+icon: icon.svg
 
 window:
   size: [300, 300]

@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: The latest messages in one Discord channel, read by your own bot. Needs a bot token from the Discord Developer Portal with Message Content Intent turned on, and the bot added to the server with View Channel and Read Message History. Click a message to open it in Discord.
 category: social
+icon: icon.svg
 
 window:
   size: [320, 340]

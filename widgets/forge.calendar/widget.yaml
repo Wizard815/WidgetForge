@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: A month view and upcoming events from any calendar link (ICS / webcal), such as Google Calendar's "secret address in iCal format".
 category: time
+icon: icon.svg
 
 window:
   size: [300, 320]

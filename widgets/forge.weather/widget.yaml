@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: Current weather and a 5-day forecast from Open-Meteo (free, no account). Add more for other cities.
 category: info
+icon: icon.svg
 
 window:
   size: [280, 300]

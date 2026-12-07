@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Unread mail count and the latest senders and subjects, for any mailbox with IMAP. Gmail and iCloud need an app password. Read-only; nothing is marked as read.
 category: productivity
+icon: icon.svg
 
 window:
   size: [300, 180]

@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: Your containers, running or stopped, with start, stop and restart. Works with this computer's Docker or Podman, or a server's Docker address.
 category: system
+icon: icon.svg
 
 window:
   size: [340, 300]

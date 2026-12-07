@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Tick off daily habits and keep your streaks going. Saved on this computer only.
 category: productivity
+icon: icon.svg
 
 window:
   size: [300, 200]

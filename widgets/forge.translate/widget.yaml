@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Translate text with LibreTranslate, which you can run on your own server for free and private translation, or use libretranslate.com with a key.
 category: tools
+icon: icon.svg
 
 window:
   size: [300, 250]

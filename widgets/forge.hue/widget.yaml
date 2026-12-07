@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Switch your Philips Hue lights on and off from the desktop, straight through your Hue Bridge on your own network.
 category: home
+icon: icon.svg
 
 window:
   size: [300, 200]

@@ -176,6 +176,7 @@ pub fn set_macros(app: AppHandle, window: WebviewWindow, state: State<AppState>,
     s.insert("macros".into(), serde_json::to_value(&macros).map_err(|e| e.to_string())?);
     crate::model::write_json(&state.settings_file(), &s)?;
     shell::apply_shortcuts(&app, &toggle, &hub)?;
+    let _ = app.emit("macros-changed", ()); // Macro Pads reload their list
     get_macros(window, state)
 }
 
@@ -185,6 +186,31 @@ pub fn run_macro(app: AppHandle, window: WebviewWindow, state: State<AppState>, 
     shell::hub_only(&window)?;
     let list = saved(&state);
     let m = find(&list, &id).ok_or("no macro with that id")?;
+    trigger(&app, m)
+}
+
+// ---------- for widgets with the `macros` permission (Macro Pad) ----------
+
+/// The saved macros for a Macro Pad: name and keys only.
+#[tauri::command]
+pub fn widget_macros(window: WebviewWindow, state: State<AppState>, instance: Option<String>) -> Result<Value, String> {
+    let (_, widget) = crate::widget_of(&window, &state, instance)?;
+    if !widget.permission("macros") {
+        return Err("this widget has no `macros` permission".into());
+    }
+    let list: Vec<Value> = saved(&state).iter().map(|m| json!({ "id": m.id, "name": m.name, "keys": m.keys })).collect();
+    Ok(json!(list))
+}
+
+/// A Macro Pad tile was clicked.
+#[tauri::command]
+pub fn widget_run_macro(app: AppHandle, window: WebviewWindow, state: State<AppState>, instance: Option<String>, id: String) -> Result<(), String> {
+    let (_, widget) = crate::widget_of(&window, &state, instance)?;
+    if !widget.permission("macros") {
+        return Err("this widget has no `macros` permission".into());
+    }
+    let list = saved(&state);
+    let m = list.iter().find(|m| m.id == id).ok_or("that macro no longer exists")?;
     trigger(&app, m)
 }
 

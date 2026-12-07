@@ -5,6 +5,7 @@
   import { invoke } from "@tauri-apps/api/core";
   import { captureKeys } from "../lib/keys.js";
   import Macros from "./Macros.svelte";
+  import KeyCaps from "../lib/KeyCaps.svelte";
 
   let { byId = {}, instances = [], titleOf = (i) => i.id, macroFor = null, onmacroconsumed = () => {} } = $props();
 
@@ -60,9 +61,9 @@
   <p class="muted">Click a box and press the keys. Backspace clears it. These work from any program.</p>
   <div class="grid">
     <span>Show or hide all widgets</span>
-    <input readonly value={toggle} placeholder="None" onkeydown={(e) => capture(e, (v) => (toggle = v))} />
+    <span class="keybox"><input readonly value={toggle} placeholder="None" onkeydown={(e) => capture(e, (v) => (toggle = v))} /><KeyCaps combo={toggle} /></span>
     <span>Open WidgetForge</span>
-    <input readonly value={hub} placeholder="None" onkeydown={(e) => capture(e, (v) => (hub = v))} />
+    <span class="keybox"><input readonly value={hub} placeholder="None" onkeydown={(e) => capture(e, (v) => (hub = v))} /><KeyCaps combo={hub} /></span>
   </div>
   <button onclick={saveShortcuts} disabled={!prefs}>Save shortcuts</button>
   {#if prefs?.shortcut_error}<p class="error">{prefs.shortcut_error}</p>{/if}
@@ -78,8 +79,9 @@
   .box { padding: 12px 14px; border: 1px solid #222a3a; border-radius: 10px; background: #141925; }
   .check { display: flex; gap: 8px; align-items: center; }
   .muted { opacity: 0.65; font-size: 13px; margin: 6px 0 10px; }
-  .grid { display: grid; grid-template-columns: 220px 220px; gap: 8px 12px; align-items: center; margin-bottom: 10px; }
-  .grid input {
+  .keybox { display: flex; align-items: center; gap: 10px; }
+  .grid { display: grid; grid-template-columns: 220px auto; gap: 8px 12px; align-items: center; margin-bottom: 10px; }
+  .grid input { width: 180px;
     padding: 6px 10px; border: 1px solid #2c3548; border-radius: 8px; background: #1b2230;
     font-family: ui-monospace, monospace; cursor: pointer;
   }

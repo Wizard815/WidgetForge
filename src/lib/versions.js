@@ -28,7 +28,7 @@ export function permissionChips(p = {}) {
   const flags = {
     storage: "saves notes", clipboard: "clipboard", media: "media control", audio: "volume", docker: "Docker",
     latency: "tests connections", discord: "Discord sign-in", wake: "wakes computers", game: "game servers",
-    mail: "mailbox", activity: "app usage", notify: "notifications", launch: "opens files",
+    mail: "mailbox", activity: "app usage", notify: "notifications", launch: "opens files", macros: "runs your macros",
   };
   for (const [k, v] of Object.entries(flags)) if (p[k] === true) out.push(v);
   return out;

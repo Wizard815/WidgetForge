@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: Headlines from any RSS or Atom feed. Click a headline to open it.
 category: info
+icon: icon.svg
 
 window:
   size: [320, 300]

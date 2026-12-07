@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Buttons that wake computers on your network (a NAS, a gaming PC, a server) with a Wake-on-LAN packet. The computer must have Wake-on-LAN turned on.
 category: system
+icon: icon.svg
 
 window:
   size: [280, 150]

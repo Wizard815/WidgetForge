@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: A column that holds other widgets in one window. Add widgets to it from Desktop → Stack.
 category: other
+icon: icon.svg
 
 window:
   size: [280, 520]

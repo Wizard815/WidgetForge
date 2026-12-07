@@ -327,10 +327,31 @@ Not in the demo yet: Steam, assistant, Windows/macOS test. (Sign-in autostart is
 - NOT tested: numbers on a real desktop with a GPU (should be lower CPU); sign-in start after a
   real log-in; Windows and macOS (code paths exist, never built or run there).
 
+### Pass 15 (2026-12-06): new library assets put to use
+
+- Checked everything new in AssetLibrary (23 packs, 11 add-ons, 7 examples from 2026-12-06): each
+  has a SOURCE.txt and a license note; the only "AI" text found says "no generative AI". Most
+  are Godot/3D and don't fit a desktop widget app; two did:
+- **@icons** (Voxybuns, MIT, v1.6.0, AssetLibrary/at-icons): every widget now has an icon (was 6
+  of 60, and those were code-drawn of unknown origin, now removed). One SVG per widget, colour
+  by category. License in `licenses/at-icons-MIT.txt`; credited. The store shows no "Uses AI"
+  mark, but the author makes no explicit AI statement (RULES 3: not proof) — owner to accept.
+- **Xelu keyboard prompts** (CC0, from AssetLibrary/controller-icons): `public/keys/`. Shortcut
+  and macro key combos show as key pictures (Settings, Macros). F13–F24 have no picture: text.
+- **New widget: Macro Pad** (`forge.macro-pad`, block `macro_pad`): your macros as tiles with
+  key pictures; click to run. New permission `macros` (commands `widget_macros`,
+  `widget_run_macro`); reloads when macros are saved. Catalog checker knows the permission.
+- Not usable here: the sound library (Humble/GameDev Market audio must never be in a public
+  repo; this repo is public), Godot add-ons, 3D packs, ambientCG textures (no good use).
+- Tested: 41 JS + 41 Rust tests (new: key pictures exist, every widget has an icon); real app
+  on :20: Hub shows icons and key pictures, Macro Pad draws its tiles; tile click checked in the
+  browser with a fake core (sends the right macro). Screenshots in docs/demo/.
+- NOT done: catalog copies (wizard815.*) still have no icons and no Macro Pad (needs a push).
+
 ## Owner must decide / provide
 
 - App icon. `src-tauri/icons/` holds an on-purpose ugly checkerboard stand-in.
-- Widget icons in `widgets/*/icon.svg`: origin unknown. Check they are not AI-made.
+- Widget icons are now @icons (MIT): accept them, given the author makes no explicit AI statement.
 - All UI words (menu names, labels, descriptions) are PLACEHOLDER until the owner approves them.
 - Wikimedia asks for contact info in the User-Agent: give a project web page or email to use.
 - Forge Assistant: drop it, make it optional, or accept Steam's live-AI disclosure.

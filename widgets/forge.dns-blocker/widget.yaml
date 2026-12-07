@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Pi-hole (version 6) or AdGuard Home at a glance — queries, blocked share, blocklist size — with a button to pause blocking for 5 minutes.
 category: system
+icon: icon.svg
 
 window:
   size: [280, 190]

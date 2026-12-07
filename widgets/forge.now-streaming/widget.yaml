@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Who is watching what on your Plex or Jellyfin server, with progress and whether it is paused.
 category: media
+icon: icon.svg
 
 window:
   size: [320, 200]

@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Your chosen Home Assistant lights, switches and sensors. Tap a light or switch to toggle it; sensors show their value.
 category: home
+icon: icon.svg
 
 window:
   size: [320, 220]

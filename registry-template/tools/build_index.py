@@ -18,7 +18,7 @@ MAX_FILES = 2000
 ID_PART = re.compile(r"^[a-z0-9-]+$")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?$")
 KNOWN_FLAGS = ["storage", "clipboard", "media", "audio", "docker", "latency", "discord", "wake", "game",
-               "mail", "activity", "notify", "launch"]
+               "mail", "activity", "notify", "launch", "macros"]
 KNOWN_LISTS = ["system", "network", "run", "folders", "files"]
 
 try:

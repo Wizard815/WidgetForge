@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: Runs a command you type, every so often, and shows what it prints — like Conky or KDE's Command Output. Only the command you type yourself is ever run.
 category: system
+icon: icon.svg
 
 window:
   size: [320, 200]

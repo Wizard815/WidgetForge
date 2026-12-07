@@ -5,6 +5,7 @@
   import { api } from "../lib/api.js";
   import { macroActions, actionKey, actionLabel } from "../lib/macros.js";
   import { captureKeys } from "../lib/keys.js";
+  import KeyCaps from "../lib/KeyCaps.svelte";
 
   /** byId: widgets by id; newFor: an instance id to start a new macro for (from Desktop). */
   let { byId, instances, titleOf, newFor = null, onconsumed = () => {} } = $props();
@@ -129,6 +130,7 @@
         class="keys" readonly value={m.keys} placeholder="No keys" aria-label="Key combo"
         onkeydown={(e) => captureKeys(e, (v) => { m.keys = v; dirty = true; keyError = ""; }, (msg) => (keyError = msg))}
       />
+      <KeyCaps combo={m.keys} size={24} />
       <select aria-label="Widget" value={m.instance} onchange={(e) => pickInstance(m, e.currentTarget.value)}>
         {#if !inst}<option value={m.instance}>(widget removed)</option>{/if}
         {#each placed as i}<option value={i.id}>{titleOf(i)}</option>{/each}

@@ -1,0 +1,31 @@
+schema: 1
+id: forge.macro-pad
+name: Macro Pad
+version: 1.0.0
+author: WidgetForge
+description: Your macros as buttons, with their key combos. Click one to run it, like a Stream Deck on your desktop. Make macros in Settings → Macros.
+category: tools
+icon: icon.svg
+
+window:
+  size: [240, 220]
+  min_size: [140, 90]
+  layer: desktop
+  multi_instance: true
+
+style:
+  theme: glass
+  accent: "#8eef97"
+
+permissions:
+  macros: true
+
+settings:
+  - { key: columns, type: number, label: Columns, default: 2, min: 1, max: 6 }
+  - { key: show_keys, type: bool, label: Show key pictures, default: true }
+
+ui:
+  blocks:
+    - type: macro_pad
+      columns: "{{ settings.columns }}"
+      show_keys: "{{ settings.show_keys }}"

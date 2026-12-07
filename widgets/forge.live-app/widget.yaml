@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: Watch any web service with a JSON address (Home Assistant, Uptime Kuma, Pi-hole, Proxmox, Plex, your own). Shows up/down, response time, and up to four values you pick. Put several in a stack.
 category: system
+icon: icon.svg
 
 window:
   size: [260, 170]

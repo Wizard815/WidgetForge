@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Which of your Steam friends are online and what they are playing. Needs your own Steam Web API key and a public friends list.
 category: games
+icon: icon.svg
 
 window:
   size: [280, 260]

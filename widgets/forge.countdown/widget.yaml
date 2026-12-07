@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: Days until a date — a trip, a release, a birthday (repeats every year if you like).
 category: time
+icon: icon.svg
 
 window:
   size: [230, 170]

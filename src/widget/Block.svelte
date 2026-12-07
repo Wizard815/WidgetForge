@@ -20,6 +20,7 @@
   import Chart from "./blocks/Chart.svelte";
   import Reminders from "./blocks/Reminders.svelte";
   import Input from "./blocks/Input.svelte";
+  import MacroPad from "./blocks/MacroPad.svelte";
 
   let { block, ctx } = $props();
   const forge = getContext("forge");
@@ -116,6 +117,8 @@
       initial={b("value", "")}
       multiline={b("multiline", false)}
     />
+  {:else if block.type === "macro_pad"}
+    <MacroPad columns={Number(b("columns", 2))} showKeys={b("show_keys", true)} />
   {:else if block.type === "habits"}
     <Habits key={b("key", "habits")} days={Number(b("days", 7))} />
   {:else if block.type === "radio"}

@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: Shows what is playing in any player and controls it. Linux now; Windows and macOS are planned.
 category: media
+icon: icon.svg
 
 window:
   size: [300, 150]

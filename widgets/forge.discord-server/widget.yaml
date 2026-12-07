@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: Who is online in a Discord server, its voice channels, and a join button. No account or key needed; the server must turn on Server Settings → Widget.
 category: social
+icon: icon.svg
 
 window:
   size: [280, 340]

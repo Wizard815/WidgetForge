@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: The busiest programs by CPU, with their memory. Processes with the same name are added together.
 category: system
+icon: icon.svg
 
 window:
   size: [300, 380]

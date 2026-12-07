@@ -46,7 +46,7 @@ with the user's own links and keys; nothing from them ships with the app.
 | Item | Source | Status |
 |---|---|---|
 | App icon | Code-drawn stand-in (`tools/placeholder_icon.py`) | Replace with the owner's icon |
-| Widget icons (`widgets/*/icon.svg`) | Unknown, came with the plans | Owner to confirm source and AI status |
+| Widget icons (`widgets/*/icon.svg`) | [@icons](https://github.com/Voxybuns/at-icons) v1.6.0 by Valentin Fossati (Voxybuns) & contributors, MIT (`licenses/at-icons-MIT.txt`). From the owner's AssetLibrary (added 2026-11-27). Unchanged files, one per widget | Store listing has no "Uses AI" mark; the author gives no explicit AI statement (RULES 3: not proof). The old code-drawn icons were removed |
 
 No sounds, music or fonts are bundled. Widgets use the system font.
 

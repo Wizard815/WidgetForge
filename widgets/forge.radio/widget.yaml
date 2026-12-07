@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Search thousands of radio stations from the free Radio Browser directory, star your favourites, and listen.
 category: media
+icon: icon.svg
 
 window:
   size: [300, 300]

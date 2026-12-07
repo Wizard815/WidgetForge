@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: Countdown, stopwatch, or Pomodoro focus timer. Keeps running when closed.
 category: time
+icon: icon.svg
 
 window:
   size: [220, 170]

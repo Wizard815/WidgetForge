@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: A watchlist of crypto prices (CoinGecko) and stock prices (Finnhub, needs your own free key) with today's change. For information only.
 category: info
+icon: icon.svg
 
 window:
   size: [280, 230]

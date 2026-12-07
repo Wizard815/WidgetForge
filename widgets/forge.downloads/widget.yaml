@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: What is downloading in qBittorrent, Sonarr or Radarr, with progress, speed and time left. Add one per app.
 category: media
+icon: icon.svg
 
 window:
   size: [340, 220]

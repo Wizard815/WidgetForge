@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: A slideshow of the pictures in a folder you choose (and its subfolders). Nothing leaves your computer.
 category: media
+icon: icon.svg
 
 window:
   size: [320, 240]

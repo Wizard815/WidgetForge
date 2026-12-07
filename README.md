@@ -24,6 +24,8 @@ Windows first, with macOS and Linux from the same code.
   slide a drawer, refresh. Macro keyboards (Logitech G keys, VIA/QMK) can send a spare combo
   such as F13–F24; a Stream Deck or a script can run `widgetforge --macro "Name"`. A macro can
   only press buttons the widget already has; buttons that ask "Sure?" need two presses.
+  Key combos show as key pictures. The **Macro Pad** widget shows your macros as buttons, like a
+  Stream Deck on the desktop (needs the `macros` permission).
 - **Builder** (Hub → Builder): make a widget without writing YAML — blocks, live preview with
   real data, a value picker; saves a normal `widget.yaml` add-on.
 - **Theme** (Hub → Theme): one look for every widget (presets, colours, see-through, corners,

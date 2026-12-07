@@ -5,6 +5,7 @@ version: 1.0.0
 author: WidgetForge
 description: Download and upload speed graphs, plus how long it takes to reach a server (latency), checked every few seconds.
 category: system
+icon: icon.svg
 
 window:
   size: [280, 300]

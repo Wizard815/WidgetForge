@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Your public IP address (from ipify, or icanhazip if ipify cannot be reached), this computer's local addresses, and whether a VPN — WireGuard, Tailscale, OpenVPN, ZeroTier — is connected.
 category: system
+icon: icon.svg
 
 window:
   size: [280, 200]

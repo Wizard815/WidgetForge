@@ -6,6 +6,7 @@ version: 1.0.0
 author: WidgetForge
 description: Measures your download and upload speed on a schedule and keeps a history chart. Uses your own LibreSpeed server (free and open source), so no outside service is involved.
 category: system
+icon: icon.svg
 
 window:
   size: [300, 210]
